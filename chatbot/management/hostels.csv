@@ -1,0 +1,6 @@
+id,university_id,hostel_name,capacity,fee_per_year,facilities
+1,1,Boys Hostel,300,60000,"WiFi, Mess, Laundry, Gym"
+2,1,Girls Hostel,200,55000,"WiFi, Mess, Reading Room"
+3,2,MNIT Boys Hostel,400,75000,"WiFi, Mess, Sports Complex, AC Rooms"
+4,2,MNIT Girls Hostel,350,70000,"WiFi, Mess, Library, Indoor Games"
+5,3,JECRC Hostel,500,65000,"WiFi, Mess, 24x7 Security"

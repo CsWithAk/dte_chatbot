@@ -1,0 +1,9 @@
+id,university_id,degree,branch,duration,yearly_fee,eligibility
+1,1,B.Tech,Computer Science,4,95000,"10+2 with PCM, JEE Main"
+2,1,B.Tech,Civil Engineering,4,90000,"10+2 with PCM, JEE Main"
+3,2,B.Tech,Information Technology,4,85000,"10+2 with PCM, JEE Main"
+4,2,B.Tech,Mechanical Engineering,4,87000,"10+2 with PCM, JEE Main"
+5,3,B.Tech,Computer Science,4,100000,"10+2 with PCM, JEE Main"
+6,3,B.Tech,Electronics,4,98000,"10+2 with PCM, JEE Main"
+7,4,Diploma,Mechanical Engineering,3,55000,"10th Pass, Polytechnic Exam"
+8,5,B.Tech,Electrical Engineering,4,70000,"10+2 with PCM, JEE Main"

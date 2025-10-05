@@ -1,0 +1,449 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Department of Technical Education Rajasthan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f7f7f7; }
+    header { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 2px solid #0056a6; }
+    header img { height: 60px; }
+    header h1 { font-size: 18px; text-align: center; margin: 0; }
+    nav { background: #0056a6; padding: 10px; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+    nav ul li { position: relative; margin-right: 20px; }
+    nav ul li a { color: white; text-decoration: none; font-weight: bold; padding: 8px; display: block; }
+    nav ul li:hover ul { display: block; }
+    nav ul ul { display: none; position: absolute; background: #004080; padding: 0; list-style: none; top: 35px; left: 0; }
+    nav ul ul li { margin: 0; }
+    nav ul ul li a { padding: 8px 12px; white-space: nowrap; }
+    .main { display: flex; justify-content: space-between; padding: 20px; }
+    .leaders { display: flex; flex: 2; justify-content: space-around; align-items: flex-start; flex-wrap: wrap; }
+    .leader { text-align: center; margin: 10px; }
+    .leader img { width: 120px; height: 150px; border: 2px solid #000; }
+    .news { flex: 1; background: #fff; padding: 15px; border: 1px solid #ccc; border-radius: 6px; max-width: 300px; }
+    .news h2 { font-size: 18px; margin-bottom: 10px; }
+    .news ul { list-style: disc; padding-left: 20px; }
+    .news li { margin-bottom: 10px; font-size: 14px; }
+    .vision { text-align: center; padding: 20px; background: #f0f0f0; margin: 20px; font-style: italic; }
+    footer { background: #222; color: white; padding: 20px; font-size: 14px; }
+    .footer-logos { text-align: center; margin-bottom: 15px; }
+    .footer-logos img { height: 40px; margin: 0 8px; }
+    .footer-info { display: flex; justify-content: space-between; flex-wrap: wrap; }
+    .footer-info div { margin: 10px; max-width: 300px; }
+
+    /* Chatbot styles */
+    .chatbot-btn { position: fixed; bottom: 20px; right: 20px; background: #0056a6; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.2); transition: transform 0.2s; z-index: 9999; }
+    .chatbot-btn:hover { transform: scale(1.1); }
+    .chatbot-container { position: fixed; bottom: 90px; right: 20px; width: 340px; height: 460px; background: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 9998; overflow: hidden; }
+    .chatbot-header { background: #0056a6; color: white; padding: 12px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+    .chatbot-header .controls { display: flex; gap: 10px; align-items: center; }
+    .chatbot-header button { background: none; border: none; color: white; font-size: 16px; cursor: pointer; }
+    .chat-box { flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .user, .bot { max-width: 80%; padding: 8px 12px; border-radius: 18px; margin: 4px 0; word-wrap: break-word; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .user { align-self: flex-end; background: #0056a6; color: white; }
+    .bot { align-self: flex-start; background: #f0f0f0; color: #333; }
+    .chat-input { display: flex; padding: 10px; border-top: 1px solid #ddd; background: #f9f9f9; }
+    .chat-input input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 20px; outline: none; }
+    .chat-input button { margin-left: 6px; background: #0056a6; color: white; border: none; border-radius: 20px; padding: 8px 12px; cursor: pointer; }
+
+    @media (max-width: 600px) {
+      .chatbot-container { width: 100%; height: 100%; bottom: 0; right: 0; border-radius: 0; }
+      .chatbot-btn { width: 50px; height: 50px; font-size: 20px; }
+      .chatbot-minimized { position: fixed; bottom: 0; left: 0; right: 0; background: #0056a6; color: white; text-align: center; padding: 12px; font-weight: bold; cursor: pointer; display: none; z-index: 9997; }
+      .notification-dot { display: inline-block; width: 10px; height: 10px; background: red; border-radius: 50%; margin-left: 8px; vertical-align: middle; }
+    }
+
+    /* Registration form inside chatbot */
+    .reg-form { display: flex; flex-direction: column; gap: 6px; padding: 10px; }
+    .reg-form input, .reg-form select { padding: 8px; border: 1px solid #ddd; border-radius: 6px; }
+    .reg-form button { background: #0056a6; color: white; border: none; border-radius: 6px; padding: 8px; cursor: pointer; }
+    .reg-error { color: red; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="{% static 'state emblem.png' %}" alt="Emblem">
+  <h1>Government of Rajasthan<br>Department of Technical Education</h1>
+  <div>
+    <img src="{% static 'mono.jpg' %}" alt="Mono image">
+    <img src="{% static 'Azadi.png' %}" alt="Amrit Mahotsav">
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Admissions</a></li>
+    <li><a href="#">Students Corner</a></li>
+    <li><a href="#">Employee Corner</a></li>
+    <li><a href="#">Documents</a></li>
+    <li><a href="#">RTI</a></li>
+    <li><a href="#">Tenders & Auctions</a></li>
+    <li><a href="#">Roster</a></li>
+    <li><a href="#">Colleges</a></li>
+    <li><a href="#">Other Links</a></li>
+    <li><a href="#">NOC</a></li>
+  </ul>
+</nav>
+
+<div class="main">
+  <div class="leaders">
+    <div class="leader">
+      <img src="{% static 'cm.png' %}" alt="Chief Minister" width="150" height="200">
+      <p>Hon'ble Chief Minister<br>Shri Bhajan Lal Sharma</p>
+    </div>
+    <div class="leader">
+      <img src="{% static 'Deputy CM.jpg' %}" alt="Dy CM">
+      <p>Hon'ble Dy. Chief Minister<br>& Minister of Technical Education<br>Dr. Prem Chand Bairwa</p>
+    </div>
+    <div class="leader">
+      <img src="{% static 'Kuldeep Sir.png' %}" alt="ACS">
+      <p>Additional Chief Secretary,<br>Higher & Tech. Education Dept.<br>Shri Kuldeep Ranka</p>
+    </div>
+    <div class="leader">
+      <img src="{% static 'Mr. Rajesh Kumar Sharma .png' %}" alt="Director">
+      <p>Director, Technical Education (Polytechnic)<br>Shri Rajesh Kumar Sharma</p>
+    </div>
+  </div>
+
+  <div class="news">
+    <h2>Latest News</h2>
+    <ul>
+      <li>Apply For Admission 2025-26 for the Diploma 2nd Year Engineering Lateral</li>
+      <li>Notification For The NOC Reopen (28 April 2025 to 02 May 2025)</li>
+      <li>Date Extend State Level Fee Assessment Committee Order</li>
+      <li>Registration For Kalpana Chawla Scooty Vitran Yojana</li>
+      <li>Manual For Kalpana Chawla Scooty Vitran Yojana</li>
+    </ul>
+  </div>
+</div>
+
+<div class="vision">
+  <p>"To enhance the competitiveness of State's technical manpower to global standards by imparting high quality & state of art Technical Education and Training to all sections of the society."</p>
+</div>
+
+<footer>
+  <div class="footer-logos">
+    <img src="{% static 'mono.jpg' %}" alt="Mono image">
+    <img src="{% static 'Azadi.png' %}" alt="Amrit Mahotsav">
+    <img src="{% static 'mono.jpg' %}" alt="Mono image">
+    <img src="{% static 'Azadi.png' %}" alt="Amrit Mahotsav">
+  </div>
+  <div class="footer-info">
+    <div>
+      <p><b>Contact No. & Email:</b><br>
+      Phone: 0291-2434395<br>
+      Fax: 0291-2430398<br>
+      Email: dte_raj@rajasthan.gov.in<br>
+      Nodal Officer: Ajay Agarwal, ADTE</p>
+    </div>
+    <div>
+      <p><b>Directorate of Technical Education</b><br>
+      W-6, Gaurav Path, Residency Road,<br>
+      Jodhpur (Rajasthan) - 342032</p>
+    </div>
+    <div>
+      <p>Website Design & Updated by :<br>
+      Directorate of Technical Education, Jodhpur<br>
+      Copyright ©2019 Directorate Of Technical Education, Rajasthan<br>
+      Last Updated : Today</p>
+    </div>
+  </div>
+</footer>
+
+<button class="chatbot-btn" onclick="toggleChatbot()">💬</button>
+
+<div class="chatbot-container" id="chatbot">
+  <div class="chatbot-header">
+    <span>DTE Assistant</span>
+    <div class="controls">
+      <button onclick="toggleLanguage()">🌐 <span id="langLabel">AUTO</span></button>
+      <button onclick="minimizeChatbot()">—</button>
+      <button onclick="toggleChatbot()">×</button>
+    </div>
+  </div>
+  <div class="chat-box" id="chat-box">
+    <!-- Registration form shows first -->
+    <div id="registration">
+      <form class="reg-form" onsubmit="registerUser(event)">
+        <input id="reg-name" type="text" placeholder="Full Name" required>
+        <input id="reg-email" type="email" placeholder="Email (optional)">
+        <input id="reg-mobile" type="text" placeholder="Mobile Number (10 digits)" maxlength="10" required>
+        <select id="reg-role">
+          <option value="student">Student</option>
+          <option value="parent">Parent</option>
+          <option value="other">Other</option>
+        </select>
+        <button type="submit">Register & Start Chat</button>
+        <div id="reg-error" class="reg-error" style="display:none;"></div>
+      </form>
+    </div>
+  </div>
+  <div class="chat-input" id="chat-input" style="display:none;">
+    <input type="text" id="user-input" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="startVoice()">🎤</button>
+  </div>
+</div>
+
+<div class="chatbot-minimized" id="chatbot-minimized" onclick="restoreChatbot()">
+  💬 <span id="notify-dot" class="notification-dot" style="display:none;"></span>
+</div>
+
+<script>
+let langMode = "auto"; // auto | en | hi
+// let recognition,currentUtterance=null;
+let currentUser=null; // registration info
+let recognition;
+
+// Registration
+async function registerUser(e){
+  e.preventDefault();
+  const name=document.getElementById("reg-name").value.trim();
+  const email=document.getElementById("reg-email").value.trim();
+  const mobile=document.getElementById("reg-mobile").value.trim();
+  const role=document.getElementById("reg-role").value;
+  const errBox=document.getElementById("reg-error");
+  if(!/^\d{10}$/.test(mobile)){ errBox.innerText="Mobile must be 10 digits."; errBox.style.display="block"; return; }
+  try{
+    const res=await fetch("/api/register/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,mobile,role})});
+    const data=await res.json();
+    if(!res.ok){ errBox.innerText=data.error||"Registration failed"; errBox.style.display="block"; return; }
+    currentUser=data;
+    document.getElementById("registration").style.display="none";
+    document.getElementById("chat-input").style.display="flex";
+    appendMessage(`Welcome ${data.name}! 👋 You can now start chatting.`, "bot");
+  }catch(err){ errBox.innerText="Could not connect to server"; errBox.style.display="block"; }
+}
+
+
+
+
+// Initialize speech recognition
+    if ("webkitSpeechRecognition" in window) {
+      recognition = new webkitSpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = "en-IN";
+
+      recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("user-input").value = transcript;
+        sendMessage();
+      };
+      recognition.onerror = function(event) {
+        console.error("Speech recognition error:", event.error);
+        alert("Voice recognition error: " + event.error);
+      };
+    }
+
+    const chatbot = document.getElementById('chatbot');
+    function toggleChatbot() {
+      const minimized = document.getElementById('chatbot-minimized');
+      if (chatbot.style.display === 'flex') {
+        chatbot.style.display = 'none';
+        minimized.style.display = 'none';
+      } else {
+        chatbot.style.display = 'flex';
+        minimized.style.display = 'none';
+        clearNotification();
+      }
+    }
+
+    function minimizeChatbot() {
+      document.getElementById('chatbot').style.display = 'none';
+      document.getElementById('chatbot-minimized').style.display = 'block';
+    }
+
+    function restoreChatbot() {
+      document.getElementById('chatbot').style.display = 'flex';
+      document.getElementById('chatbot-minimized').style.display = 'none';
+      clearNotification();
+    }
+
+    function showNotification() {
+      document.getElementById('notify-dot').style.display = 'inline-block';
+    }
+
+    function clearNotification() {
+      document.getElementById('notify-dot').style.display = 'none';
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') sendMessage();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById("user-input");
+      let message = input.value.trim();
+      if (!message) return;
+
+      const isHindiText = /[\u0900-\u097F]/.test(message);
+      appendMessage(message, "user");
+      input.value = "";
+
+      const typingId = appendMessage("Typing...", "bot", true);
+
+      try {
+        let backendMessage = message;
+        if ((langMode === "auto" && isHindiText) || langMode === "hi") {
+          backendMessage = await translate(message, "hi", "en");
+        }
+
+        const res = await fetch("/chat/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: backendMessage })
+        });
+        const data = await res.json();
+        let reply = data.reply;
+
+        if ((langMode === "auto" && isHindiText) || langMode === "hi") {
+          reply = await translate(reply, "en", "hi");
+        }
+
+        removeTyping(typingId);
+        appendMessage(reply, "bot", false, true);
+
+        if (document.getElementById('chatbot').style.display === 'none') showNotification();
+      } catch (err) {
+        removeTyping(typingId);
+        appendMessage("Error: Could not connect to server.", "bot", false, true);
+      }
+    }
+
+    function appendMessage(text, sender, typing = false, speakButton = false) {
+      const chatBox = document.getElementById("chat-box");
+      const msg = document.createElement("div");
+      msg.className = sender;
+      if (typing) msg.id = "typing-indicator";
+
+      if (speakButton && sender === "bot") {
+        const span = document.createElement("span");
+        span.innerText = text;
+
+        const button = document.createElement("button");
+        button.innerText = "🔊";
+        const isHindi = /[\u0900-\u097F]/.test(text);
+        button.addEventListener("click", () => speakText(text, isHindi));
+
+        msg.appendChild(span);
+        msg.appendChild(button);
+      } else {
+        msg.innerText = text;
+      }
+
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      return msg.id || null;
+    }
+
+    // Smoothly remove typing indicator
+    function removeTyping(id) {
+      const typingEl = document.getElementById(id);
+      if (typingEl) {
+        typingEl.style.transition = "opacity 0.5s";
+        typingEl.style.opacity = 0;
+        setTimeout(() => typingEl.remove(), 500);
+      }
+    }
+
+    function startVoice() {
+      if (!recognition) {
+        alert("Voice recognition not supported in this browser.");
+        return;
+      }
+      recognition.lang = langMode === "hi" ? "hi-IN" : "en-IN";
+      recognition.start();
+    }
+    
+    // reading the texts
+    let currentUtterance = null;
+
+    function speakText(text, isHindi = false) {
+      if (!("speechSynthesis" in window)) return;
+
+      // If already speaking, stop it
+      if (speechSynthesis.speaking && currentUtterance) {
+        speechSynthesis.cancel();
+        currentUtterance = null;
+        return; // stop on second click
+      }
+
+      // Start speaking
+      currentUtterance = new SpeechSynthesisUtterance(text);
+      currentUtterance.lang = isHindi ? "hi-IN" : "en-IN";
+      currentUtterance.onend = () => {
+        currentUtterance = null; // reset after finish
+      };
+      speechSynthesis.speak(currentUtterance);
+    }
+
+
+    async function translate(text, from, to) {
+      const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`);
+      const data = await res.json();
+      return data[0][0][0];
+    }
+
+    function toggleLanguage() {
+      if (langMode === "auto") {
+        langMode = "en";
+        document.getElementById("langLabel").innerText = "EN";
+      } else if (langMode === "en") {
+        langMode = "hi";
+        document.getElementById("langLabel").innerText = "HI";
+      } else {
+        langMode = "auto";
+        document.getElementById("langLabel").innerText = "AUTO";
+      }
+    }
+
+// Chatbot functions
+// function toggleChatbot(){const c=document.getElementById('chatbot');const m=document.getElementById('chatbot-minimized');if(c.style.display==='flex'){c.style.display='none';m.style.display='none';}else{c.style.display='flex';m.style.display='none';clearNotification();}}
+// function minimizeChatbot(){document.getElementById('chatbot').style.display='none';document.getElementById('chatbot-minimized').style.display='block';}
+// function restoreChatbot(){document.getElementById('chatbot').style.display='flex';document.getElementById('chatbot-minimized').style.display='none';clearNotification();}
+// function showNotification(){document.getElementById('notify-dot').style.display='inline-block';}
+// function clearNotification(){document.getElementById('notify-dot').style.display='none';}
+// function handleKeyPress(e){if(e.key==='Enter')sendMessage();}
+// function startVoice(){if(!recognition){alert("Voice recognition not supported.");return;}recognition.lang=langMode==="hi"?"hi-IN":"en-IN";recognition.start();}
+
+// if("webkitSpeechRecognition" in window){recognition=new webkitSpeechRecognition();recognition.onresult=function(e){document.getElementById("user-input").value=e.results[0][0].transcript;sendMessage();};}
+
+// async function sendMessage(){
+//   if(!currentUser){appendMessage("⚠️ Please register first.","bot");return;}
+//   const input=document.getElementById("user-input");
+//   let message=input.value.trim();if(!message)return;
+//   appendMessage(message,"user");input.value="";
+//   const typingId=appendMessage("Typing...","bot",true);
+//   try{
+//     const res=await fetch("/chat/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:message,token:currentUser.token})});
+//     const data=await res.json();
+//     removeTyping(typingId);
+//     appendMessage(data.reply,"bot",false,true);
+//     if(document.getElementById('chatbot').style.display==='none')showNotification();
+//   }catch(err){removeTyping(typingId);appendMessage("Error: Could not connect.","bot");}
+// }
+
+// function appendMessage(text,sender,typing=false,speakButton=false){
+//   const chatBox=document.getElementById("chat-box");
+//   const msg=document.createElement("div");
+//   msg.className=sender;
+//   if(typing)msg.id="typing-indicator";
+//   if(speakButton&&sender==="bot"){
+//     const span=document.createElement("span");span.innerText=text;
+//     const btn=document.createElement("button");btn.innerText="🔊";btn.onclick=()=>speakText(text,/[\u0900-\u097F]/.test(text));
+//     msg.appendChild(span);msg.appendChild(btn);
+//   }else msg.innerText=text;
+//   chatBox.appendChild(msg);chatBox.scrollTop=chatBox.scrollHeight;return msg.id||null;
+// }
+// function removeTyping(id){const el=document.getElementById(id);if(el)el.remove();}
+// function speakText(text,isHindi=false){if(!("speechSynthesis"in window))return;const u=new SpeechSynthesisUtterance(text);u.lang=isHindi?"hi-IN":"en-IN";speechSynthesis.speak(u);}
+// function toggleLanguage(){if(langMode==="auto"){langMode="en";document.getElementById("langLabel").innerText="EN";}else if(langMode==="en"){langMode="hi";document.getElementById("langLabel").innerText="HI";}else{langMode="auto";document.getElementById("langLabel").innerText="AUTO";}}
+</script>
+</body>
+</html>
